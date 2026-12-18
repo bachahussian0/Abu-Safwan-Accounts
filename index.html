@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابو صفوان اکاؤنٹس</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#082b50;--blue:#1267ad;--green:#13834b;--red:#c73535;--gold:#e6ad28;--bg:#f3f6fa;--line:#dce4ed;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#172334;font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}
+.hidden{display:none!important}
+header{background:linear-gradient(120deg,#062544,#10558a);color:white;padding:14px 18px;box-shadow:0 3px 12px #0002}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:bold}.sub{font-size:11px;opacity:.8;margin-top:4px}
+main{max-width:1100px;margin:20px auto;padding:0 13px 40px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 5px 18px #082b500b}
+h2,h3{margin:0 0 13px;color:var(--navy)}
+h2{font-size:20px}h3{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;min-width:0}
+input:focus{outline:2px solid #1267ad33;border-color:var(--blue)}
+.field{min-width:0}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:bold;cursor:pointer}
+.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.danger{background:var(--red);color:white}.light{background:#eaf0f6;color:#17324d}.gold{background:#f9edc9;color:#705000}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.message{font-size:13px;margin-top:10px;padding:9px;border-radius:8px;display:none}.ok{display:block;background:#e1f5e9;color:#126638}.err{display:block;background:#fde8e8;color:#982323}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.search{flex:1;min-width:180px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}
+th{background:#f0f4f8;color:var(--navy)}
+.amount{font-variant-numeric:tabular-nums}
+.due{color:var(--red);font-weight:bold}.received{color:var(--green);font-weight:bold}
+.smallbtn{border:0;border-radius:7px;padding:7px 9px;margin:2px;font-size:11px;font-weight:bold;cursor:pointer}
+.edit{background:#e4edff;color:#174b91}.del{background:#ffe4e4;color:#a11}.pdf{background:#fff0cf;color:#755000}
+#login{max-width:420px;margin:8vh auto;padding:22px}
+#login h1{text-align:center;color:var(--navy);font-size:23px}
+.loginmark{text-align:center;font-size:35px;color:var(--gold);margin-bottom:8px}
+.note{color:var(--muted);font-size:12px;line-height:1.8}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:15px;z-index:9}
+.modalbox{background:white;border-radius:15px;padding:18px;width:100%;max-width:500px;max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#f3f7fb;border-radius:10px;padding:12px}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;margin-top:5px;font-size:18px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.brand{font-size:18px}.statrow{grid-template-columns:1fr 1fr 1fr}.stat{padding:9px}.stat strong{font-size:14px}.card{padding:13px}main{margin-top:12px}}
+@media print{
+ body{background:white}header,.no-print,#login,footer{display:none!important}
+ main{max-width:none;margin:0;padding:0}.card{box-shadow:none;border:0;padding:5px}
+ table{min-width:0}th,td{font-size:10px;padding:6px}
+ .print-title{display:block!important}
+}
+.print-title{display:none;text-align:center;margin-bottom:12px}
+</style>
+</head>
+<body>
+<section id="login" class="card">
+ <div class="loginmark">✦</div>
+ <h1>ابو صفوان اکاؤنٹس</h1>
+ <p class="note" style="text-align:center">محفوظ آن لائن حساب کتاب</p>
+ <div class="field"><label>ای میل</label><input id="email" type="email" autocomplete="username" placeholder="اپنی ای میل لکھیں"></div>
+ <div class="field" style="margin-top:12px"><label>پاس ورڈ</label><input id="password" type="password" autocomplete="current-password" placeholder="پاس ورڈ"></div>
+ <div class="actions"><button class="btn primary" style="flex:1" onclick="login()">لاگ اِن</button><button class="btn light" style="flex:1" onclick="signup()">نیا اکاؤنٹ</button></div>
+ <div id="loginMsg" class="message"></div>
+ <p class="note">نیا اکاؤنٹ بناتے وقت ای میل کی تصدیق درکار ہو سکتی ہے۔</p>
+</section>
+
+<section id="app" class="hidden">
+<header><div class="head"><div><div class="brand">ابو صفوان اکاؤنٹس</div><div class="sub">سادہ، محفوظ اور منظم کھاتہ</div></div><div><span id="userLabel" class="sub"></span> <button class="btn danger" onclick="logout()">لاگ آؤٹ</button></div></div></header>
+<main>
+ <section class="card no-print">
+  <h2 id="formTitle">نیا کھاتہ درج کریں</h2>
+  <div class="grid">
+   <div class="field"><label>کسٹمر کا نام</label><input id="name" placeholder="کسٹمر کا نام"></div>
+   <div class="field"><label>والد کا نام</label><input id="father" placeholder="والد کا نام"></div>
+   <div class="field"><label>تاریخ</label><input id="dateDisplay" type="text" readonly></div>
+   <div class="field"><label>کل رقم</label><input id="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+   <div class="field"><label>وصول شدہ رقم</label><input id="received" type="number" min="0" step="0.01" placeholder="0.00"></div>
+   <div class="field"><label>رقم کی بابت / تفصیل</label><input id="note" placeholder="رقم کی تفصیل لکھیں"></div>
+  </div>
+  <div class="actions"><button class="btn green" id="saveBtn" onclick="saveAccount()">محفوظ کریں</button><button class="btn light" onclick="clearForm()">صاف کریں</button><button class="btn light hidden" id="cancelEdit" onclick="clearForm()">اپڈیٹ منسوخ</button></div>
+  <div id="formMsg" class="message"></div>
+ </section>
+
+ <section class="card">
+  <div class="toolbar no-print"><h2 style="margin:0">تمام کھاتے</h2><input id="search" class="search" placeholder="نام، والد کا نام یا تفصیل تلاش کریں" oninput="render()"><button class="btn light" onclick="document.getElementById('search').value='';render()">ری سیٹ</button></div>
+  <div class="print-title"><h2>ابو صفوان اکاؤنٹس</h2><div>تمام کھاتوں کی فہرست</div></div>
+  <div class="statrow" style="margin-bottom:13px">
+   <div class="stat"><span>کل کھاتے</span><strong id="count">0</strong></div>
+   <div class="stat"><span>کل وصول</span><strong id="sumReceived" class="received">0.00</strong></div>
+   <div class="stat"><span>کل بقایا</span><strong id="sumDue" class="due">0.00</strong></div>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>نمبر</th><th>تاریخ</th><th>نام</th><th>والد کا نام</th><th>کل رقم</th><th>وصول</th><th>بقایا</th><th class="no-print">کارروائی</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="actions no-print"><button class="btn gold" onclick="printAll()">PDF / پرنٹ</button><button class="btn primary" onclick="backup()">بیک اپ محفوظ کریں</button><label class="btn light" style="margin:0;cursor:pointer">بیک اپ بحال کریں<input type="file" accept=".json,application/json" hidden onchange="restore(event)"></label></div>
+  <p class="note no-print">PDF بنانے کے لیے پرنٹ دبائیں اور موبائل/کمپیوٹر میں “Save as PDF” منتخب کریں۔</p>
+ </section>
+ <footer>ابو صفوان اکاؤنٹس</footer>
+</main>
+</section>
+
+<div id="detailModal" class="modal hidden" onclick="if(event.target===this)closeDetails()">
+ <div class="modalbox"><div class="modalhead"><h3>کھاتے کی تفصیل</h3><button class="btn light" onclick="closeDetails()">بند کریں</button></div><div id="detailBody"></div><div class="actions"><button class="btn gold" onclick="printDetails()">PDF / پرنٹ</button></div></div>
+</div>
+
+<script>
+const SUPABASE_URL="https://fcrgyjxdmcbqxqizuoto.supabase.co";
+const SUPABASE_KEY="sb_publishable_Uunl1_GNG6s1hnWiEyjFmw_nQELLr89";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null, records=[], editingId=null, detailId=null;
+const $=id=>document.getElementById(id);
+const num=n=>Number(n||0);
+const fmt=n=>num(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+function msg(id,text,ok=false){$(id).className="message "+(ok?"ok":"err");$(id).textContent=text}
+function clearMsg(id){$(id).className="message";$(id).textContent=""}
+function dateLabel(value){if(!value)return "";let d=new Date(value);return isNaN(d)?String(value):d.toLocaleDateString("en-GB")}
+function createdDate(r){return r.created_at?dateLabel(r.created_at):"—"}
+async function login(){
+ clearMsg("loginMsg");let email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password)return msg("loginMsg","ای میل اور پاس ورڈ درج کریں۔");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error)return msg("loginMsg",error.message);
+ user=data.user;await enterApp();
+}
+async function signup(){
+ clearMsg("loginMsg");let email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<6)return msg("loginMsg","درست ای میل اور کم از کم 6 حروف کا پاس ورڈ درج کریں۔");
+ const {data,error}=await db.auth.signUp({email,password});
+ if(error)return msg("loginMsg",error.message);
+ if(data.session){user=data.user;await enterApp()}else msg("loginMsg","اکاؤنٹ بن گیا۔ ای میل کی تصدیق کے بعد لاگ اِن کریں۔",true);
+}
+async function logout(){await db.auth.signOut();user=null;$("app").classList.add("hidden");$("login").classList.remove("hidden")}
+async function enterApp(){$("login").classList.add("hidden");$("app").classList.remove("hidden");$("userLabel").textContent=user.email||"";$("dateDisplay").value=dateLabel(new Date());await load()}
+async function load(){
+ const {data,error}=await db.from("account_people").select("*").eq("user_id",user.id).order("created_at",{ascending:true});
+ if(error){alert("ریکارڈ لوڈ نہیں ہوئے: "+error.message);return}
+ records=data||[];render();
+}
+function render(){
+ let q=$("search").value.trim().toLowerCase();
+ let list=records.filter(r=>[r.name,r.father_name,r.note].some(v=>String(v||"").toLowerCase().includes(q)));
+ $("count").textContent=records.length;
+ $("sumReceived").textContent=fmt(records.reduce((s,r)=>s+num(r.received),0));
+ $("sumDue").textContent=fmt(records.reduce((s,r)=>s+Math.max(0,num(r.amount)-num(r.received)),0));
+ $("rows").innerHTML=list.length?list.map((r,i)=>`<tr>
+ <td>${i+1}</td><td>${safe(createdDate(r))}</td><td><b>${safe(r.name)}</b></td><td>${safe(r.father_name||"—")}</td>
+ <td class="amount">${fmt(r.amount)}</td><td class="received">${fmt(r.received)}</td><td class="due">${fmt(Math.max(0,num(r.amount)-num(r.received)))}</td>
+ <td class="no-print"><button class="smallbtn edit" onclick="editRecord('${r.id}')">اپڈیٹ</button><button class="smallbtn pdf" onclick="showDetails('${r.id}')">تفصیل</button><button class="smallbtn del" onclick="deleteRecord('${r.id}')">ڈیلیٹ</button></td></tr>`).join(""):`<tr><td colspan="8" style="text-align:center;padding:25px;color:#64748b">کوئی ریکارڈ موجود نہیں۔</td></tr>`;
+}
+async function saveAccount(){
+ clearMsg("formMsg");let wasEditing=!!editingId,name=$("name").value.trim(),father=$("father").value.trim(),amount=num($("amount").value),received=num($("received").value),note=$("note").value.trim();
+ if(!name)return msg("formMsg","کسٹمر کا نام لازمی درج کریں۔");
+ if(amount<0||received<0||received>amount)return msg("formMsg","رقم درست درج کریں۔ وصول شدہ رقم کل رقم سے زیادہ نہیں ہو سکتی۔");
+ // تاریخ Supabase کے خودکار created_at کالم سے آتی ہے؛ entry_date درکار نہیں۔
+ let payload={user_id:user.id,name,father_name:father,amount,received,note,updated_at:new Date().toISOString()};
+ let query=wasEditing?db.from("account_people").update(payload).eq("id",editingId).eq("user_id",user.id):db.from("account_people").insert(payload);
+ let result=await query;
+ // اگر پرانے ڈیٹابیس میں note کالم نہ ہو تو باقی کھاتہ پھر بھی محفوظ ہوگا۔
+ if(result.error && /note.*column|column.*note/i.test(result.error.message)){
+   delete payload.note;
+   query=wasEditing?db.from("account_people").update(payload).eq("id",editingId).eq("user_id",user.id):db.from("account_people").insert(payload);
+   result=await query;
+ }
+ if(result.error)return msg("formMsg",result.error.message);
+ clearForm();await load();msg("formMsg",wasEditing?"کھاتہ اپڈیٹ ہوگیا۔":"کھاتہ محفوظ ہوگیا۔",true);
+}
+function editRecord(id){let r=records.find(x=>x.id===id);if(!r)return;editingId=id;$("name").value=r.name||"";$("father").value=r.father_name||"";$("dateDisplay").value=createdDate(r);$("amount").value=num(r.amount);$("received").value=num(r.received);$("note").value=r.note||"";$("formTitle").textContent="کھاتہ اپڈیٹ کریں";$("saveBtn").textContent="اپڈیٹ محفوظ کریں";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function clearForm(){editingId=null;["name","father","amount","received","note"].forEach(id=>$(id).value="");$("dateDisplay").value=dateLabel(new Date());$("formTitle").textContent="نیا کھاتہ درج کریں";$("saveBtn").textContent="محفوظ کریں";$("cancelEdit").classList.add("hidden");clearMsg("formMsg")}
+async function deleteRecord(id){let r=records.find(x=>x.id===id);if(!r||!confirm(`کیا ${r.name} کا کھاتہ مستقل حذف کرنا چاہتے ہیں؟`))return;const {error}=await db.from("account_people").delete().eq("id",id).eq("user_id",user.id);if(error)return alert(error.message);await load()}
+function showDetails(id){let r=records.find(x=>x.id===id);if(!r)return;detailId=id;let due=Math.max(0,num(r.amount)-num(r.received));$("detailBody").innerHTML=`<div id="detailPrintable"><h2 style="text-align:center">ابو صفوان اکاؤنٹس</h2><h3>${safe(r.name)}</h3><p>والد کا نام: ${safe(r.father_name||"—")}</p><p>تاریخ: ${safe(createdDate(r))}</p><hr><div class="statrow"><div class="stat"><span>کل رقم</span><strong>${fmt(r.amount)}</strong></div><div class="stat"><span>وصول</span><strong class="received">${fmt(r.received)}</strong></div><div class="stat"><span>بقایا</span><strong class="due">${fmt(due)}</strong></div></div><p style="margin-top:15px">رقم کی بابت: ${safe(r.note||"—")}</p></div>`;$("detailModal").classList.remove("hidden")}
+function closeDetails(){$("detailModal").classList.add("hidden")}
+function printDetails(){let content=$("detailPrintable").innerHTML;let w=window.open("","_blank");if(!w)return alert("پاپ اَپ کی اجازت دیں، پھر دوبارہ کوشش کریں۔");w.document.write(`<html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>کھاتے کی تفصیل</title><style>body{font-family:Tahoma,Arial;padding:25px}p{line-height:2}.statrow{display:flex;gap:15px}.stat{border:1px solid #ddd;padding:12px;flex:1}</style></head><body>${content}</body></html>`);w.document.close();w.print()}
+function printAll(){window.print()}
+async function backup(){
+ const {data,error}=await db.from("account_people").select("*").eq("user_id",user.id).order("created_at",{ascending:true});
+ if(error)return alert(error.message);
+ const blob=new Blob([JSON.stringify({app:"Abu Safwan Accounts",version:1,exported_at:new Date().toISOString(),records:data||[]},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Abu-Safwan-Accounts-Backup.json";a.click();URL.revokeObjectURL(a.href);
+}
+async function restore(event){
+ const file=event.target.files?.[0];if(!file)return;
+ try{
+  const backup=JSON.parse(await file.text());if(!Array.isArray(backup.records))throw new Error("یہ درست بیک اپ فائل نہیں ہے۔");
+  if(!confirm("بحالی سے موجودہ تمام کھاتے حذف ہو کر بیک اپ والے کھاتے شامل ہوں گے۔ جاری رکھیں؟"))return;
+  let {error}=await db.from("account_people").delete().eq("user_id",user.id);if(error)throw error;
+  for(const r of backup.records){const row={user_id:user.id,name:r.name||"",father_name:r.father_name||"",amount:num(r.amount),received:num(r.received),note:r.note||""};let result=await db.from("account_people").insert(row);if(result.error && /note.*column|column.*note/i.test(result.error.message)){delete row.note;result=await db.from("account_people").insert(row)}if(result.error)throw result.error}
+  await load();alert("بیک اپ کامیابی سے بحال ہوگیا۔");
+ }catch(e){alert("بحالی میں مسئلہ: "+e.message)}finally{event.target.value=""}
+}
+(async()=>{const {data}=await db.auth.getSession();if(data.session){user=data.session.user;await enterApp()}})();
+</script>
+</body>
+</html>
