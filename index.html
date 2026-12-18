@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابو صفوان کرنسی چینج</title>
+<style>
+:root{--navy:#082b50;--blue:#1267ad;--gold:#eab83f;--green:#16834b;--red:#c83232;--bg:#f2f6fa;--line:#dce5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#182536;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#062746,#10578b);color:#fff;padding:17px 14px;box-shadow:0 3px 14px #0002}
+.head{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:22px;margin:0}.sub{font-size:12px;opacity:.8;margin-top:5px}
+main{max-width:1180px;margin:20px auto;padding:0 12px 35px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:16px;box-shadow:0 5px 18px #092c5010}
+h2{font-size:18px;color:var(--navy);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px;border:1px solid #cdd8e3;border-radius:9px;background:#fff;font-size:14px;min-width:0}
+input:focus,select:focus{outline:2px solid #1267ad33;border-color:var(--blue)}
+.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:bold;cursor:pointer;font-size:13px}
+.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.gold{background:var(--gold);color:#202020}.dark{background:var(--navy);color:white}.light{background:#eaf0f5;color:#172536}.red{background:var(--red);color:white}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:13px}
+.stat small{color:#607080}.stat strong{display:block;font-size:20px;margin-top:5px;color:var(--navy);direction:ltr;text-align:right}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1050px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:12px;white-space:nowrap}
+th{background:#edf3f8;color:var(--navy)}
+td .btn{padding:6px 8px;font-size:11px;margin:1px}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1}
+.muted{font-size:12px;color:#68798a;line-height:1.7}
+.balance{font-weight:bold}.due{color:var(--red)}.received{color:var(--green)}
+#app{display:none}.login{max-width:390px;margin:12vh auto;padding:22px}
+.login h2{text-align:center}.login .field{margin:12px 0}
+.notice{padding:10px;border-radius:8px;margin-top:10px;font-size:13px;display:none}
+.notice.ok{display:block;background:#e3f6e9;color:#176438}.notice.err{display:block;background:#fde8e8;color:#9b2222}
+footer{text-align:center;color:#718096;font-size:12px;padding:18px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:18px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.head{align-items:flex-start}.searchrow{flex-direction:column}.card{padding:13px}}
+@media print{
+  body{background:#fff;color:#000}
+  header{background:#fff!important;color:#000!important;box-shadow:none;border-bottom:2px solid #222}
+  header .sub,#login,#entryCard,#searchCard,#backupCard,.no-print,footer{display:none!important}
+  #app{display:block!important}main{max-width:none;margin:0;padding:8px}
+  .card{box-shadow:none;border:0;padding:8px;margin:0 0 10px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat{border:1px solid #aaa}
+  table{min-width:0;width:100%}th,td{font-size:9px;padding:5px 3px;white-space:normal}
+  .tablewrap{overflow:visible}
+  .print-title{display:block!important}
+}
+.print-title{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div><h1>ابو صفوان کرنسی چینج</h1><div class="sub">خرید و فروختِ کرنسی — مکمل حساب کتاب</div></div>
+  <button class="btn gold no-print" id="logoutBtn" style="display:none" onclick="logout()">لاگ آؤٹ</button>
+ </div>
+</header>
+
+<section id="login" class="card login">
+ <h2>🔐 لاگ اِن</h2>
+ <div class="field"><label>پاس ورڈ</label><input id="password" type="password" placeholder="پاس ورڈ درج کریں"></div>
+ <button class="btn primary" style="width:100%" onclick="login()">داخل ہوں</button>
+ <div id="loginMsg" class="notice"></div>
+ <p class="muted">یہ ورژن اسی براؤزر/ڈیوائس میں ڈیٹا محفوظ کرتا ہے۔ ڈیٹا ضائع ہونے سے بچانے کے لیے باقاعدگی سے بیک اپ ڈاؤن لوڈ کریں۔</p>
+</section>
+
+<section id="app">
+<main>
+ <div class="print-title"><h2>ابو صفوان کرنسی چینج — حساب رپورٹ</h2><p id="printDate"></p></div>
+ <div class="stats">
+  <div class="stat"><small>کل سودے</small><strong id="sCount">0</strong></div>
+  <div class="stat"><small>کل ڈالر / منتخب کرنسی</small><strong id="sForeign">0.00</strong></div>
+  <div class="stat"><small>روپے کی کل مالیت</small><strong id="sPKR">0.00</strong></div>
+  <div class="stat"><small>کل بقایا (روپے)</small><strong id="sDue">0.00</strong></div>
+ </div>
+
+ <div class="card" id="entryCard">
+  <h2 id="formTitle">➕ نیا کرنسی سودا</h2>
+  <div class="grid">
+   <div class="field"><label>کسٹمر کا نام *</label><input id="customer" placeholder="کسٹمر کا نام"></div>
+   <div class="field"><label>تاریخ</label><input id="date" type="date"></div>
+   <div class="field"><label>کرنسی</label><select id="currency"><option value="USD">امریکی ڈالر (USD)</option><option value="SAR">سعودی ریال (SAR)</option><option value="AED">اماراتی درہم (AED)</option><option value="EUR">یورو (EUR)</option><option value="GBP">برطانوی پاؤنڈ (GBP)</option><option value="Other">دیگر</option></select></div>
+   <div class="field"><label>کرنسی کی رقم</label><input id="foreignAmount" type="number" min="0" step="0.01" placeholder="مثلاً 100"></div>
+   <div class="field"><label>ریٹ (ایک کرنسی کے بدلے PKR)</label><input id="rate" type="number" min="0" step="0.0001" placeholder="مثلاً 280"></div>
+   <div class="field"><label>کل پاکستانی روپے</label><input id="totalPKR" type="number" readonly placeholder="خودکار حساب"></div>
+   <div class="field"><label>کرنسی میں وصول</label><input id="foreignReceived" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label>کرنسی میں بقایا</label><input id="foreignDue" type="number" readonly value="0"></div>
+   <div class="field"><label>پاکستانی روپے میں وصول</label><input id="pkrReceived" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label>پاکستانی روپے میں بقایا</label><input id="pkrDue" type="number" readonly value="0"></div>
+   <div class="field" style="grid-column:1/-1"><label>تفصیل / نوٹ</label><input id="note" placeholder="اختیاری نوٹ"></div>
+  </div>
+  <div class="muted">دونوں طرف وصول اور بقایا الگ محفوظ ہوں گے: مثلاً ڈالر میں وصول/بقایا اور پاکستانی روپے میں وصول/بقایا۔</div>
+  <div class="actions">
+   <button class="btn green" onclick="saveDeal()">محفوظ کریں</button>
+   <button class="btn light" onclick="clearForm()">نیا فارم / صاف کریں</button>
+   <button class="btn dark" onclick="printCurrent()">اس سودے کی PDF / پرنٹ</button>
+  </div>
+  <div id="formMsg" class="notice"></div>
+ </div>
+
+ <div class="card" id="searchCard">
+  <h2>🔎 تلاش کریں</h2>
+  <div class="searchrow"><input id="search" placeholder="کسٹمر کا نام، کرنسی یا تاریخ تلاش کریں" oninput="render()"><button class="btn light" onclick="document.getElementById('search').value='';render()">صاف کریں</button></div>
+ </div>
+
+ <div class="card">
+  <h2>📋 تمام سودے <span class="muted" id="recordCount"></span></h2>
+  <div class="tablewrap"><table>
+   <thead><tr><th>#</th><th>تاریخ</th><th>کسٹمر</th><th>کرنسی</th><th>رقم</th><th>ریٹ</th><th>کل PKR</th><th>کرنسی وصول</th><th>کرنسی بقایا</th><th>PKR وصول</th><th>PKR بقایا</th><th class="no-print">کارروائی</th></tr></thead>
+   <tbody id="records"></tbody>
+  </table></div>
+ </div>
+
+ <div class="card no-print" id="backupCard">
+  <h2>💾 بیک اپ اور رپورٹ</h2>
+  <div class="actions">
+   <button class="btn dark" onclick="printAll()">تمام ریکارڈ PDF / پرنٹ</button>
+   <button class="btn primary" onclick="exportData()">بیک اپ ڈاؤن لوڈ</button>
+   <label class="btn gold" style="display:inline-block">بیک اپ بحال کریں<input type="file" accept=".json,application/json" hidden onchange="importData(event)"></label>
+  </div>
+  <p class="muted">PDF بنانے کے لیے پرنٹ ونڈو میں اپنے موبائل/کمپیوٹر کا “Save as PDF” منتخب کریں۔</p>
+ </div>
+</main>
+<footer>ابو صفوان کرنسی چینج</footer>
+</section>
+
+<script>
+const PASSWORD = "bacha0968023";
+const STORAGE_KEY = "abu_safwan_currency_deals_v1";
+let deals = [];
+let editingId = null;
+const $ = id => document.getElementById(id);
+const num = id => Number($(id).value || 0);
+const fmt = n => Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today = () => new Date().toISOString().slice(0,10);
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showMsg(id,msg,kind){$(id).textContent=msg;$(id).className="notice "+kind;}
+function login(){if($("password").value===PASSWORD){$("login").style.display="none";$("app").style.display="block";$("logoutBtn").style.display="inline-block";load();}else showMsg("loginMsg","پاس ورڈ درست نہیں ہے۔","err");}
+function logout(){$("app").style.display="none";$("login").style.display="block";$("logoutBtn").style.display="none";$("password").value="";}
+function load(){try{deals=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");}catch{deals=[];} $("date").value=today();calc();render();}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(deals));}
+function calc(){
+ const fa=num("foreignAmount"),fr=num("foreignReceived"),total=fa*num("rate"),pr=num("pkrReceived");
+ $("totalPKR").value=total?total.toFixed(2):"";
+ $("foreignDue").value=Math.max(0,fa-fr).toFixed(2);
+ $("pkrDue").value=Math.max(0,total-pr).toFixed(2);
+}
+["foreignAmount","rate","foreignReceived","pkrReceived"].forEach(id=>$(id).addEventListener("input",calc));
+function clearForm(){editingId=null;["customer","foreignAmount","rate","totalPKR","note"].forEach(id=>$(id).value="");$("date").value=today();$("currency").value="USD";$("foreignReceived").value=0;$("foreignDue").value="0.00";$("pkrReceived").value=0;$("pkrDue").value="0.00";$("formTitle").textContent="➕ نیا کرنسی سودا";$("formMsg").className="notice";calc();}
+function saveDeal(){
+ const customer=$("customer").value.trim(),fa=num("foreignAmount"),rate=num("rate"),fr=num("foreignReceived"),pr=num("pkrReceived"),total=fa*rate;
+ if(!customer){showMsg("formMsg","کسٹمر کا نام لازمی درج کریں۔","err");return;}
+ if(fa<=0||rate<=0){showMsg("formMsg","کرنسی کی رقم اور ریٹ صفر سے زیادہ درج کریں۔","err");return;}
+ if(fr<0||fr>fa){showMsg("formMsg","کرنسی میں وصول رقم، کل کرنسی سے زیادہ نہیں ہو سکتی۔","err");return;}
+ if(pr<0||pr>total){showMsg("formMsg","روپے میں وصول رقم، کل رقم سے زیادہ نہیں ہو سکتی۔","err");return;}
+ const item={id:editingId||String(Date.now())+"-"+Math.random().toString(16).slice(2),customer,date:$("date").value||today(),currency:$("currency").value,foreignAmount:fa,rate,totalPKR:total,foreignReceived:fr,foreignDue:fa-fr,pkrReceived:pr,pkrDue:total-pr,note:$("note").value.trim(),updatedAt:new Date().toISOString()};
+ if(editingId){const i=deals.findIndex(x=>x.id===editingId);if(i>=0)deals[i]=item;}else deals.unshift(item);
+ persist();render();clearForm();showMsg("formMsg","ریکارڈ کامیابی سے محفوظ ہوگیا۔","ok");
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const rows=deals.filter(d=>[d.customer,d.currency,d.date,d.note].join(" ").toLowerCase().includes(q));
+ $("recordCount").textContent="("+rows.length+" ریکارڈ)";
+ $("records").innerHTML=rows.length?rows.map((d,i)=>`<tr>
+ <td>${i+1}</td><td>${safe(d.date)}</td><td><b>${safe(d.customer)}</b></td><td>${safe(d.currency)}</td>
+ <td>${fmt(d.foreignAmount)}</td><td>${fmt(d.rate)}</td><td>${fmt(d.totalPKR)}</td>
+ <td class="received">${fmt(d.foreignReceived)}</td><td class="due">${fmt(d.foreignDue)}</td>
+ <td class="received">${fmt(d.pkrReceived)}</td><td class="due">${fmt(d.pkrDue)}</td>
+ <td class="no-print"><button class="btn light" onclick="editDeal('${d.id}')">اپڈیٹ</button><button class="btn dark" onclick="printOne('${d.id}')">PDF</button><button class="btn red" onclick="deleteDeal('${d.id}')">حذف</button></td></tr>`).join(""):`<tr><td colspan="12" style="text-align:center;padding:25px">ابھی کوئی ریکارڈ موجود نہیں۔</td></tr>`;
+ $("sCount").textContent=deals.length;
+ $("sForeign").textContent=fmt(deals.reduce((a,d)=>a+Number(d.foreignAmount||0),0));
+ $("sPKR").textContent=fmt(deals.reduce((a,d)=>a+Number(d.totalPKR||0),0));
+ $("sDue").textContent=fmt(deals.reduce((a,d)=>a+Number(d.pkrDue||0),0));
+}
+function editDeal(id){const d=deals.find(x=>x.id===id);if(!d)return;editingId=id;
+ $("customer").value=d.customer;$("date").value=d.date;$("currency").value=d.currency;$("foreignAmount").value=d.foreignAmount;$("rate").value=d.rate;$("foreignReceived").value=d.foreignReceived;$("pkrReceived").value=d.pkrReceived;$("note").value=d.note||"";$("formTitle").textContent="✏️ ریکارڈ اپڈیٹ کریں";calc();window.scrollTo({top:0,behavior:"smooth"});}
+function deleteDeal(id){if(!confirm("کیا یہ سودا حذف کرنا چاہتے ہیں؟"))return;deals=deals.filter(x=>x.id!==id);persist();render();}
+function printCurrent(){if(!editingId){showMsg("formMsg","PDF کے لیے پہلے ریکارڈ محفوظ کریں، پھر فہرست سے PDF دبائیں۔","err");return;}printOne(editingId);}
+function printOne(id){const d=deals.find(x=>x.id===id);if(!d)return;const w=window.open("","_blank");if(!w){alert("براہ کرم اس ویب سائٹ کے لیے Pop-ups کی اجازت دیں۔");return;}
+w.document.write(`<html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>ابو صفوان کرنسی چینج</title><style>body{font-family:Tahoma,Arial;padding:25px;color:#172536}h2{text-align:center;color:#082b50}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #aaa;padding:10px;text-align:right}th{background:#edf3f8}.note{margin-top:20px}</style></head><body><h2>ابو صفوان کرنسی چینج</h2><h3>کسٹمر: ${safe(d.customer)}</h3><p>تاریخ: ${safe(d.date)}</p><table><tr><th>تفصیل</th><th>رقم</th></tr><tr><td>کرنسی</td><td>${safe(d.currency)}</td></tr><tr><td>کل کرنسی</td><td>${fmt(d.foreignAmount)}</td></tr><tr><td>ریٹ</td><td>${fmt(d.rate)}</td></tr><tr><td>کل پاکستانی روپے</td><td>${fmt(d.totalPKR)}</td></tr><tr><td>کرنسی وصول</td><td>${fmt(d.foreignReceived)}</td></tr><tr><td>کرنسی بقایا</td><td>${fmt(d.foreignDue)}</td></tr><tr><td>پاکستانی روپے وصول</td><td>${fmt(d.pkrReceived)}</td></tr><tr><td>پاکستانی روپے بقایا</td><td>${fmt(d.pkrDue)}</td></tr></table><p class="note">تفصیل: ${safe(d.note||"-")}</p><p>دستخط: __________________</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
+function printAll(){$("printDate").textContent="تاریخِ رپورٹ: "+today();window.print();}
+function exportData(){const blob=new Blob([JSON.stringify({app:"Abu Safwan Currency Exchange",version:1,exportedAt:new Date().toISOString(),deals},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Abu-Safwan-Currency-Backup.json";a.click();URL.revokeObjectURL(a.href);}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.deals))throw Error("غلط بیک اپ فائل");if(!confirm("موجودہ ریکارڈ کی جگہ بیک اپ بحال کیا جائے؟"))return;deals=x.deals;persist();render();alert("بیک اپ بحال ہوگیا۔");}catch(err){alert("فائل درست نہیں: "+err.message);}e.target.value="";};r.readAsText(f);}
+</script>
+</body>
+</html>
